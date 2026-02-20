@@ -84,7 +84,14 @@ export const ExpenseTable = () => {
                     <button onClick={() => startEdit(expense)} className="p-1 text-blue-600 dark:text-blue-400">
                       <Pencil className="w-4 h-4" />
                     </button>
-                    <button onClick={() => deleteExpense(expense.id!)} className="p-1 text-red-600 dark:text-red-400">
+                    <button
+                      onClick={() => {
+                        if (window.confirm('Are you sure you want to delete this expense?')) {
+                          deleteExpense(expense.id!);
+                        }
+                      }}
+                      className="p-1 text-red-600 dark:text-red-400"
+                    >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>

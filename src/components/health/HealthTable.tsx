@@ -18,7 +18,14 @@ export const HealthTable = () => {
                 <p className="text-sm font-medium text-gray-900 dark:text-white">{record.workout || 'No workout'}</p>
                 <p className="text-xs text-gray-600 dark:text-gray-400">{record.date} {record.weight && `• ${record.weight} kg`}</p>
               </div>
-              <button onClick={() => deleteHealth(record.id!)} className="p-1 text-red-600">
+              <button
+                onClick={() => {
+                  if (window.confirm('Are you sure you want to delete this record?')) {
+                    deleteHealth(record.id!);
+                  }
+                }}
+                className="p-1 text-red-600"
+              >
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
